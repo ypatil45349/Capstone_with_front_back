@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Assistant</title>
+    <meta name="description" content="A premium AI-powered document assistant to chat with your PDFs.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+<script src="/static/script.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ph-fill ph-brain"></i>
+                    <span>DocuMind AI</span>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <h3>Knowledge Base</h3>
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" accept=".pdf,.txt,.doc,.docx" hidden>
+                    <div class="upload-content">
+                        <i class="ph ph-upload-simple upload-icon"></i>
+                        <p>Drag & drop or <span class="browse-text">browse</span></p>
+                        <p class="file-hint">Supported: PDF, TXT, DOCX</p>
+                    </div>
+                </div>
+                <div id="upload-status" class="status-message hidden">
+                    <i class="ph ph-circle-notch ph-spin"></i> Processing...
+                </div>
+            </div>
+
+            <div class="documents-list" id="documents-list">
+                <!-- Uploaded documents will appear here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <span>User Workspace</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div>
+                    <h2>Assistant</h2>
+                    <p class="subtitle">Ask anything about your documents</p>
+                </div>
+                <button class="icon-btn" title="Settings">
+                    <i class="ph ph-gear"></i>
+                </button>
+            </header>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome Message -->
+                <div class="message ai-message">
+                    <div class="message-avatar">
+                        <i class="ph-fill ph-robot"></i>
+                    </div>
+                    <div class="message-bubble">
+                        <p>Hello! I'm your AI Document Assistant. Upload a document in the sidebar, and ask me any questions about it!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chat-form" class="chat-form">
+                    <div class="input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off">
+                        <button type="submit" id="send-btn" class="send-btn" disabled>
+                            <i class="ph-fill ph-paper-plane-right"></i>
+                        </button>
+                    </div>
+                </form>
+                <p class="footer-note">AI can make mistakes. Verify important information.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
